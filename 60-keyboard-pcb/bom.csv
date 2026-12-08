@@ -1,0 +1,17 @@
+Reference,Qty,Value,DNP,Exclude from BOM,Exclude from Board,Exclude from Simulation,Exclude from Position Files,Footprint,Datasheet
+"C1,C9",2,10uF,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+C2,1,4.7uF,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"C3,C4,C5,C6,C8",5,100nF,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+C7,1,1uF,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"C10,C11",2,20pF,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"D1,D2,D3,D4,D5,D6,D7,D8,D9",9,D,,,,,${EXCLUDE_FROM_POS_FILES},Diode_SMD:D_SOD-123,
+F1,1,500mA,,,,,${EXCLUDE_FROM_POS_FILES},Fuse:Fuse_0805_2012Metric,
+J1,1,USB_C_Receptacle_USB2.0_16P,,,,,${EXCLUDE_FROM_POS_FILES},Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV,https://www.usb.org/sites/default/files/documents/usb_type-c.zip
+"R1,R2",2,5.1K,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R3,1,1.5K,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+"R4,R5",2,10K,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+SW0,1,RESET,,,,,${EXCLUDE_FROM_POS_FILES},Button_Switch_SMD:SW_SPST_TS-1088-xR020,
+U1,1,STM32F103C8Tx,,,,,${EXCLUDE_FROM_POS_FILES},Package_QFP:LQFP-48_7x7mm_P0.5mm,https://www.st.com/resource/en/datasheet/stm32f103c8.pdf
+U3,1,USBLC6-2SC6,,,,,${EXCLUDE_FROM_POS_FILES},Package_TO_SOT_SMD:SOT-23-6,https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+U4,1,AP2112K-3.3,,,,,${EXCLUDE_FROM_POS_FILES},Package_TO_SOT_SMD:SOT-23-5,https://www.diodes.com/assets/Datasheets/AP2112.pdf
+Y1,1,8MHz,,,,,${EXCLUDE_FROM_POS_FILES},Crystal:Crystal_SMD_5032-2Pin_5.0x3.2mm,
