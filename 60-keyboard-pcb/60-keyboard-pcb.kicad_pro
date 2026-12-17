@@ -76,7 +76,76 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|76325000|105490000|6f586736-7d95-4714-80e9-6022bc6dffd1|e4a4322c-e73e-4138-9f1d-ee756a99b5e3",
+          "As original port design."
+        ],
+        [
+          "hole_clearance|76325000|105490000|d263a5be-b4e4-4344-851b-06d914fd8357|e4a4322c-e73e-4138-9f1d-ee756a99b5e3",
+          "As original port design."
+        ],
+        [
+          "hole_clearance|82425000|105490000|647d5778-5220-4723-bdf6-889b4ec4731c|5909be91-7ab5-4b22-a906-ba7be2785bc6",
+          "As original port design."
+        ],
+        [
+          "hole_clearance|82425000|105490000|a1d3eceb-a4b1-4a7d-8cc6-b474d2f35b80|5909be91-7ab5-4b22-a906-ba7be2785bc6",
+          "As original port design."
+        ],
+        [
+          "npth_inside_courtyard|74930000|107950000|a2fb12ee-4fba-4855-bad6-f64c989d9f7a|bdedaa02-eaef-432e-8d66-80f96c2e3c75",
+          "Clears the USB port."
+        ],
+        [
+          "npth_inside_courtyard|76485000|104840000|e4a4322c-e73e-4138-9f1d-ee756a99b5e3|2a87c853-7974-4523-a049-bb46c5b0f809",
+          "Short mounting peg. Won't poke through the board."
+        ],
+        [
+          "npth_inside_courtyard|82265000|104840000|5909be91-7ab5-4b22-a906-ba7be2785bc6|98d88e7d-fb93-43f8-9b1c-6433b463cda4",
+          "Short mounting pin. Won't poke through the board."
+        ],
+        [
+          "npth_inside_courtyard|83820000|107950000|4541c3e6-5cbd-48f6-9f0a-fb8545d9df1f|bdedaa02-eaef-432e-8d66-80f96c2e3c75",
+          "Should clear the USB port."
+        ],
+        [
+          "pth_inside_courtyard|75055000|101160000|88686f4b-445d-4135-8242-64cfcc66d2db|2a87c853-7974-4523-a049-bb46c5b0f809",
+          "Short mounting pin. Won't poke through the board."
+        ],
+        [
+          "pth_inside_courtyard|75055000|105360000|586d045f-9d70-40aa-a76c-01da8050200d|2a87c853-7974-4523-a049-bb46c5b0f809",
+          "Short mounting pin. Won't poke through the board."
+        ],
+        [
+          "pth_inside_courtyard|83695000|101160000|3423429d-7cc8-44dc-8a1e-af0ecf2d69b0|98d88e7d-fb93-43f8-9b1c-6433b463cda4",
+          "Short mounting pin. Won't poke through the board"
+        ],
+        [
+          "pth_inside_courtyard|83695000|105360000|d475676f-c910-490b-9504-f650c0be94de|98d88e7d-fb93-43f8-9b1c-6433b463cda4",
+          "Short mounting pin. Won't poke through the board"
+        ],
+        [
+          "silk_edge_clearance|74795000|98450000|5454393d-5c68-4e43-8290-288da008c666|6fc92f11-6bba-42b6-a28f-826a215e8454",
+          "Designed to stick out a bit."
+        ],
+        [
+          "silk_edge_clearance|83955000|98450000|5454393d-5c68-4e43-8290-288da008c666|9afb09e7-e678-4c21-9ca6-ed6a701ce498",
+          "Designed to sticked out a bit."
+        ],
+        [
+          "silk_edge_clearance|83955000|98450000|5454393d-5c68-4e43-8290-288da008c666|fd212b51-c627-4129-b367-9185960a69ee",
+          "Designed to stick out a bit."
+        ],
+        [
+          "silk_over_copper|75055000|100850000|f272fb98-b3db-4ba0-91d7-0bca0871fdae|88686f4b-445d-4135-8242-64cfcc66d2db",
+          "Designed to overlap."
+        ],
+        [
+          "silk_over_copper|83695000|100850000|20657bca-8f84-4fd4-bed4-aa2bd4b0252f|3423429d-7cc8-44dc-8a1e-af0ecf2d69b0",
+          "Designed to overlap."
+        ]
+      ],
       "meta": {
         "version": 2
       },
