@@ -1,3 +1,21 @@
-build
+build/
 mx.scratch
 !.settings
+
+# STM32CubeMX cache
+.mxproject
+
+# IDE / editor configuration
+.vscode/
+.clangd
+.cache/
+
+# CMake local presets
+CMakeUserPresets.json
+
+# Build outputs
+*.elf
+*.bin
+*.hex
+*.map
+*.list
