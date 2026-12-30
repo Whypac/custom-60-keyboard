@@ -22,6 +22,8 @@
   - `CMakeLists.txt` & `CMakePresets.json` — CMake build configuration
   - `Core/Inc/`, `Core/Src/` — Application source and headers
   - `Drivers/` — CMSIS and STM32F0xx HAL drivers
+- `docs/` — Project documentation
+  - `hardware-design.md` — Detailed hardware design, pinout, power/USB architecture, and revision notes for the 3×3 prototype
 
 ---
 
