@@ -44,12 +44,24 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user sources here
+    # User application sources
+    Core/Src/usb_descriptors.c
+    Core/Src/matrix.c
+    Core/Src/keymap.c
+
+    # TinyUSB sources (minimal STM32F072 HID Device)
+    Middlewares/Third_Party/tinyusb/src/tusb.c
+    Middlewares/Third_Party/tinyusb/src/common/tusb_fifo.c
+    Middlewares/Third_Party/tinyusb/src/device/usbd.c
+    Middlewares/Third_Party/tinyusb/src/device/usbd_control.c
+    Middlewares/Third_Party/tinyusb/src/class/hid/hid_device.c
+    Middlewares/Third_Party/tinyusb/src/portable/st/stm32_fsdev/dcd_stm32_fsdev.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user defined include paths
+    Core/Inc
+    Middlewares/Third_Party/tinyusb/src
 )
 
 # Add project symbols (macros)

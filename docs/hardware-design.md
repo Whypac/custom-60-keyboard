@@ -56,15 +56,9 @@ flowchart LR
   - `/USB_D-`: `29.73 mm`, 0 vias.
   - Differential pair length mismatch is ~1.9 mm, well within USB 2.0 Full-Speed (12 Mbps) requirements.
 
-### Firmware Note: External 1.5kΩ Pull-Up (`R3`)
-
-> **Important for this revision**: `R3` (`1.5kΩ`) is populated between `+3.3V` and `/USB_D+`. Because the `STM32F072` also has an internal 1.5kΩ D+ pull-up enabled by default in STM32 HAL (`HAL_PCD_Start()` → `USB_DevConnect()`), leaving both active results in a **750Ω** pull-up (out of USB 2.0 spec).
->
-> **Required firmware workaround**: Disable the internal pull-up in firmware by clearing `USB_BCDR_DPPU` after USB initialization:
-> ```c
-> USB->BCDR &= ~USB_BCDR_DPPU;
-> ```
-> Because `R3` is permanently tied to `+3.3V`, software-triggered USB disconnect/re-enumeration is not available on this revision; unplug and replug USB if re-enumeration is needed after a reset.
+### USB D+ Pull-Up
+- `R3` (the external 1.5kΩ pull-up on `/USB_D+`) has been removed from the schematic, PCB, and assembled prototype.
+- The `STM32F072` internal 1.5kΩ D+ pull-up (`USB_BCDR_DPPU`) is used instead, which is managed by TinyUSB and supports software-triggered USB connect/disconnect.
 
 ---
 
@@ -132,7 +126,6 @@ flowchart LR
 - **ERC**: 26 `Pin not connected` errors on unused `U1` GPIO pins (cosmetic; missing KiCad No-Connect flags).
 
 ### Planned Improvements for Next Revision (60% Layout)
-1. **Remove `R3`** (1.5kΩ external pull-up on `/USB_D+`) and rely solely on the `STM32F072` internal pull-up.
-2. **Add a `BOOT0` button or jumper** to allow entering the STM32 USB DFU bootloader without an SWD programmer.
-3. **Add KiCad No-Connect (`X`) flags** to unused MCU pins for a clean ERC.
-4. **Specify explicit part numbers** in schematic values (e.g., `1N4148W` for `D1`–`D9`).
+1. **Add a `BOOT0` button or jumper** to allow entering the STM32 USB DFU bootloader without an SWD programmer.
+2. **Add KiCad No-Connect (`X`) flags** to unused MCU pins for a clean ERC.
+3. **Specify explicit part numbers** in schematic values (e.g., `1N4148W` for `D1`–`D9`).

@@ -62,18 +62,10 @@ Because no external HSE crystal is populated on the PCB (`PF0`/`PF1` are unconne
   - Sync source: `RCC_CRS_SYNC_SOURCE_USB` (USB SOF, 1 kHz).
   - Auto-trim enabled so HSI48 stays within USB 2.0 Full-Speed tolerance (±0.25%).
 
-### 3.2 USB Peripheral & External Pull-Up (`R3`) Workaround
+### 3.2 USB Peripheral & Internal Pull-Up
 - Enable USB peripheral clock (`__HAL_RCC_USB_CLK_ENABLE()`) and NVIC interrupt (`USB_IRQn`).
 - Route `USB_IRQHandler()` in `stm32f0xx_it.c` to `tud_int_handler(0)`.
-- **Required Hardware Workaround (`R3`)**:
-  - On the 3×3 prototype PCB, an external 1.5 kΩ pull-up resistor (`R3`) is permanently connected between `+3.3V` and `USB_D+`.
-  - TinyUSB's `stm32_fsdev` driver enables the MCU's internal 1.5 kΩ pull-up (`USB_BCDR_DPPU`) during `tusb_init()` / `dcd_connect()`, which would put both resistors in parallel (750 Ω, out of USB spec).
-  - Firmware **must clear `USB_BCDR_DPPU`** immediately after `tusb_init()`:
-    ```c
-    tusb_init();
-    USB->BCDR &= ~USB_BCDR_DPPU;
-    ```
-  - Because `R3` is permanently tied to `+3.3V`, software USB disconnect/re-enumeration is not supported on this revision; unplug and replug USB if re-enumeration is needed after a reset.
+- `R3` (external 1.5 kΩ pull-up) has been removed from the board, schematic, and PCB; TinyUSB's `stm32_fsdev` driver enables and manages the `STM32F072` internal 1.5 kΩ `USB_BCDR_DPPU` pull-up during `tusb_init()`.
 
 ---
 
@@ -193,7 +185,7 @@ Key compile-time settings:
 2. **Flashing**:
    - Flash `60-keyboard-firmware.elf` via SWD (`J2` header) using ST-Link / OpenOCD / STM32CubeProgrammer.
 3. **USB Enumeration**:
-   - Connect USB-C cable to host PC; verify device enumerates cleanly as a USB HID Keyboard without reset loops (confirming HSI48 + CRS and the `R3` `DPPU` workaround).
+   - Connect USB-C cable to host PC; verify device enumerates cleanly as a USB HID Keyboard without reset loops (confirming HSI48 + CRS and the internal `DPPU` pull-up).
 4. **Key Matrix & Rollover Test**:
    - Press each switch `SW1`–`SW9` individually and verify Numpad `1`–`9` output.
    - Hold multiple keys simultaneously (up to 6 keys) to verify 6KRO and diode anti-ghosting.
